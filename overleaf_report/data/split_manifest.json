@@ -1,0 +1,120 @@
+{
+  "settings_signature": "79408187d5c7e304",
+  "signature": "3b5c80c0f73ad6d2",
+  "protocol": "rfi_balanced_grouped_v1",
+  "settings": {
+    "source_sha256": "d59dcc73c3f635bf3ab4b858a24c599b962dc8c2791d8d8c741c63dfc4bb89b0",
+    "fractions": [
+      0.7,
+      0.1,
+      0.2
+    ],
+    "rfi_tolerance": 0.0005,
+    "map_relative_tolerance": 0.05,
+    "time_limit": 30,
+    "version": 2,
+    "input_cache_dtype": "float32",
+    "default_partition": "audited_reference_v1"
+  },
+  "optimization": {
+    "pooled_rfi_fraction": 0.027627528940208656,
+    "achieved_rfi_fractions": [
+      0.0276275634765625,
+      0.027627438915019134,
+      0.027627453361589883
+    ],
+    "map_counts": [
+      340,
+      49,
+      97
+    ],
+    "solver_status": 0,
+    "solver_message": "Predeclared audited whole-group partition",
+    "objective": null
+  },
+  "source_sha256": "d59dcc73c3f635bf3ab4b858a24c599b962dc8c2791d8d8c741c63dfc4bb89b0",
+  "original_counts": {
+    "train": 360,
+    "val": 60,
+    "test": 140
+  },
+  "unique_inputs": 486,
+  "removed": 74,
+  "splits": {
+    "train": {
+      "n": 340,
+      "mask_groups": 28,
+      "rfi_pixels": 2462416,
+      "total_pixels": 89128960,
+      "rfi_fraction": 0.0276275634765625
+    },
+    "val": {
+      "n": 49,
+      "mask_groups": 4,
+      "rfi_pixels": 354876,
+      "total_pixels": 12845056,
+      "rfi_fraction": 0.027627438915019134
+    },
+    "test": {
+      "n": 97,
+      "mask_groups": 8,
+      "rfi_pixels": 702510,
+      "total_pixels": 25427968,
+      "rfi_fraction": 0.027627453361589883
+    }
+  },
+  "overlaps": {
+    "train_val_input_hash": 0,
+    "train_val_mask_group": 0,
+    "train_test_input_hash": 0,
+    "train_test_mask_group": 0,
+    "val_test_input_hash": 0,
+    "val_test_mask_group": 0
+  },
+  "independent_patterns": true,
+  "cache_folder": "D:\\AIMS_Courses_learning\\EDGE ML\\Hera_Project\\results\\onepass_kaggle_checks\\data\\rfi_balanced_grouped_v1",
+  "group_assignment": {
+    "0bd80705234abfe580fd9f5ebe01cdabd4ff42ab989c870c8d91760e149bdc19": "val",
+    "135b5c530248e6ff183f16f203150447a4c9d370c6049e18c90a25f714e2ea1a": "train",
+    "14ae7d29413364f465e428c72478c9c986581b95ac99131e07ce51cdb294971d": "train",
+    "1807607ab3d5ae255ed6042bc8cbdfdbe459d022d0a443cea57ee56f9629a081": "test",
+    "1e8e6c49558066d2ec3713311f7af4959d46665a0d4c70de800597749b5a4059": "train",
+    "21cacc3158a6087bdb67fa3442f9f66d8b59a30d251aeababbcb341ed4a53e56": "train",
+    "2858920d84eb6825065c96c54121d25acdbed15ac90f262604f5aff7fd859dea": "train",
+    "364d639053534be02f846c18f097c2157ae8c87a240ee04cb298fc1df71cce5b": "test",
+    "38cdd607f41c4de2afb4f47e00dbb9b4dc861f2a77208bbcbbcf940f0d0b4909": "test",
+    "397c253d13c18418b668c31f94a6ad2f01f91a9e38a5e6c78ef002c70511504f": "train",
+    "3e69c88a0a2a926c8cd8ebec66cc2ed4ba488137a7baa42856778281b5c2109f": "test",
+    "4b52f6872a69366a46d4d893a3d14fd82c0776233e2f47d24b402bcd7b9ef499": "train",
+    "4d49d81691c86ef658474cb533b9408aa0e9c92183eed3b91a5771cc85f144f8": "train",
+    "5b3d36e81c7e1e2e8a5dfedddc472f7675369f535d11026d419aad477734250b": "train",
+    "5de973d480c017a6e1a872c595be8ca8fa1b05daf55efa914f2dcac5b1fa3998": "val",
+    "682a2c34626259742d56cfda8abb67c9e1b2b30ff649e22afdb04035575ea441": "val",
+    "6ea675e5c600ccf76198172f0b7bf79d4c36a5f66bfee51caaa7aac99f3cfa0a": "test",
+    "75e710730a3ec180b366fa286f96c3e13d28a438d7c6ac1dd6037f2435426c26": "train",
+    "78f4bd0984fc9b86cad2e4b91063d89e36c28f98c15004768e90f2fae0c6705a": "train",
+    "79450aa076e3eddfee95ce5755efd109580adfa0678d918fffb9560d0f472a2a": "train",
+    "79f5fa8d2d703625ee28ae97e51f8f6bfe271777d996c0ccda9d9a39698e88c2": "train",
+    "7db29b214ebae278c67fc8906ff21d97d049049fd0c5809618add5088374d1df": "test",
+    "7eadb0a60c583f25db9da28d4c01967a2c5c0fe387717e04df666a3faae8e373": "train",
+    "839eb96a1b41ba3764bfc29f0a71e4d4dd4878411620d2d32c5f7482ad8d1b61": "train",
+    "8ce55f0cf66f876ca5a2d2de7df1735af522298cf7b9ac4ba41260e37919cb6b": "train",
+    "8d8d3925cb5a333697bd32036d16bac7daa1d0d45713c606e5f973a64b5d1947": "train",
+    "94e3a2b8d09b00b141475c440570d8b30566332b047d4d7432e5fdb47133ba07": "test",
+    "9ef8df8350028a05e5b393ab48a0f98559e7885d79bdb827881f42fea905b37f": "train",
+    "a22e9d58af6300efad41dc6bee2b73880685209cd53c3d311422b1f1573e8e9c": "train",
+    "b2fbffc1285f48573dfa04594ffb6ed7015fe06397269ebaa7a1a459d22fc659": "train",
+    "b357ef42d0bbdb8c40291467ce4417a7b88b36b6ea3ae841e72919205348e8d5": "train",
+    "b598e993bfb722297688a8be0759354412eb9181c882e21382d511a1af749332": "val",
+    "b7b1d847d0e244c691f96449409950147fc80be71dfea5fce2ecdc0d45aff3f7": "train",
+    "bd7d5fd33e5d3c859e03107f930659cc36d25837811580e423f5c7dff93ab9e8": "train",
+    "be1528f8bfa4b929c6d35561a4ada225525e53cfe03a8e0923b7fb7ff4acb5cf": "train",
+    "c01a70c4bc61129bf9b514bd61f88bb5c703b201ac54e7a738ba6e1099192a8d": "train",
+    "e43aad4e41e76ead389419b5437226ddb730518b2929cc2fc1a048608ea51321": "train",
+    "efc6ec22e86e33a2141c248452af4222c22610b1b6de1e1d15895747cb2875bd": "train",
+    "f901e9dcc21ddc32046fcd198a0f3726fe588ed4254a3964fce9ac3481d6ea29": "test",
+    "fcbaf9130733b1745b058de8da9fa26f7dc11112e249f81b4cefe9587491fb4b": "train"
+  },
+  "max_rfi_spread_percentage_points": 1.2456154336454306e-05,
+  "limit": "Mask patterns are proxies; simulation-run independence is unverified. This new stratified split is not directly comparable to the old holdout."
+}

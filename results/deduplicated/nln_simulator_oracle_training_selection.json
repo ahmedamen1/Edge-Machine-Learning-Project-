@@ -1,0 +1,11 @@
+{
+  "mask_mode": "simulator_oracle",
+  "weak_threshold": null,
+  "clean_patches": 25842,
+  "total_patches": 87296,
+  "unflagged_pixels": 87572635,
+  "mean": 9.053117987337252,
+  "sd": 11.523307944570162,
+  "low": 2.4701899572329094,
+  "high": 55.1463497656179
+}

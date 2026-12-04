@@ -1,0 +1,164 @@
+{
+  "paper": "https://arxiv.org/abs/2207.00351",
+  "experiment": "nln_simulator_oracle",
+  "environment": {
+    "seed": 0,
+    "python": "3.13.11",
+    "interpreter": "D:\\gpu_extract_env\\Scripts\\python.exe",
+    "numpy": "2.5.4",
+    "torch": "2.9.1+cu128",
+    "device": "cuda",
+    "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "threads": 4,
+    "ap_pixels": 2000000,
+    "protocol": "mask_grouped"
+  },
+  "settings": {
+    "patch_size": 32,
+    "latent_dimensions": 8,
+    "neighbours": 20,
+    "alpha": 0.6,
+    "learning_rate": 0.0001,
+    "epochs": 10,
+    "batch_size": 128,
+    "seed": 0,
+    "gate_percentile": 10,
+    "gate_threshold": 5.6843418860808015e-12,
+    "decision_threshold": 0.8725207110753013
+  },
+  "selection": {
+    "mask_mode": "simulator_oracle",
+    "weak_threshold": null,
+    "clean_patches": 25842,
+    "total_patches": 87296,
+    "unflagged_pixels": 87572635,
+    "mean": 9.053117987337252,
+    "sd": 11.523307944570162,
+    "low": 2.4701899572329094,
+    "high": 55.1463497656179
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "ae_loss": 0.44097777157872003,
+      "mse": 0.21651055690867826,
+      "adversarial_bce": 0.7776785668975456,
+      "discriminator_bce": 0.20513113729540994,
+      "seconds": 3.0349366999998892
+    },
+    {
+      "epoch": 2,
+      "ae_loss": 0.4817439193867113,
+      "mse": 0.22657061180420016,
+      "adversarial_bce": 0.864503850670996,
+      "discriminator_bce": 0.029641868851207634,
+      "seconds": 2.64137540000047
+    },
+    {
+      "epoch": 3,
+      "ae_loss": 0.4073220603712922,
+      "mse": 0.22678408225054492,
+      "adversarial_bce": 0.678128999242398,
+      "discriminator_bce": 0.011264183773605038,
+      "seconds": 2.4537383999995654
+    },
+    {
+      "epoch": 4,
+      "ae_loss": 0.40722755092408724,
+      "mse": 0.2276949440419937,
+      "adversarial_bce": 0.6765264300875283,
+      "discriminator_bce": 0.006568459286422596,
+      "seconds": 2.596113499999774
+    },
+    {
+      "epoch": 5,
+      "ae_loss": 0.5167098164641445,
+      "mse": 0.22216755117958392,
+      "adversarial_bce": 0.9585231938106377,
+      "discriminator_bce": 0.004482244222704083,
+      "seconds": 2.35326619999978
+    },
+    {
+      "epoch": 6,
+      "ae_loss": 0.6305186933578422,
+      "mse": 0.22024384465377939,
+      "adversarial_bce": 1.2459309262744451,
+      "discriminator_bce": 0.0024505726559425393,
+      "seconds": 2.460433500000363
+    },
+    {
+      "epoch": 7,
+      "ae_loss": 0.6965513527047366,
+      "mse": 0.21180999429060224,
+      "adversarial_bce": 1.4236633501945197,
+      "discriminator_bce": 0.0017492160133301155,
+      "seconds": 2.5160981999997603
+    },
+    {
+      "epoch": 8,
+      "ae_loss": 0.92405975930564,
+      "mse": 0.20293768513715635,
+      "adversarial_bce": 2.005742824526913,
+      "discriminator_bce": 0.0014162420778787651,
+      "seconds": 2.504201200001262
+    },
+    {
+      "epoch": 9,
+      "ae_loss": 0.9442956491332611,
+      "mse": 0.1936917528158352,
+      "adversarial_bce": 2.070201452648794,
+      "discriminator_bce": 0.0012581788791746055,
+      "seconds": 2.4540686999989703
+    },
+    {
+      "epoch": 10,
+      "ae_loss": 1.0587480094224138,
+      "mse": 0.18334416878125623,
+      "adversarial_bce": 2.371853716297237,
+      "discriminator_bce": 0.0011422016328797794,
+      "seconds": 2.5139171999999235
+    }
+  ],
+  "validation": {
+    "auprc": 0.14102556124539925,
+    "auroc": 0.7410978030791944,
+    "f1": 0.26534768059344466,
+    "threshold": 0.8725207110753013,
+    "tp": 133889,
+    "fp": 383439,
+    "fn": 357942,
+    "ap_pixels": 2000000,
+    "f1_pixels": 12845056,
+    "waterfalls": 49
+  },
+  "test": {
+    "auprc": 0.1819544413774026,
+    "auroc": 0.7518357815991155,
+    "f1": 0.3025658756314767,
+    "threshold": 0.8725207110753013,
+    "tp": 342166,
+    "fp": 710094,
+    "fn": 867336,
+    "ap_pixels": 2000000,
+    "f1_pixels": 25165824,
+    "waterfalls": 96
+  },
+  "ae_parameters": 107465,
+  "bank_bytes": 106675776,
+  "latency": {
+    "median_us": 58926.0,
+    "p99_us": 74824.8,
+    "device": "cuda",
+    "torch_threads": 1,
+    "target_verified": false
+  },
+  "limitations": [
+    "Adapted PyTorch architecture; follows paper width description rather than exact TensorFlow source.",
+    "Single seed and reduced epochs (paper: 100 epochs and three seeds).",
+    "Preprocessing fitted on training; gate and F1 threshold fitted on validation; no test-based fitting.",
+    "Exact sklearn squared-L2 neighbour search replaces FAISS; bank uses only training patches.",
+    "No claim of T4 budget compliance from CPU measurements.",
+    "Oracle control: simulator masks select clean training patches; not a weak-label experiment."
+  ],
+  "seconds": 52.37807769999927
+}

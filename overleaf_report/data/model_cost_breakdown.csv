@@ -1,0 +1,21 @@
+design,layer,cin,cout,grid,kernel,stride,weights,biases,params,macs
+baseline,Encoder 1,1,8,512,3,1,72,8,80,18874368
+baseline,Encoder 2,8,8,512,3,1,576,8,584,150994944
+baseline,Down 1,8,16,256,3,2,1152,16,1168,75497472
+baseline,Down 2,16,16,256,3,1,2304,16,2320,150994944
+baseline,Up conv,16,8,512,3,1,1152,8,1160,301989888
+baseline,Decoder 1,16,8,512,3,1,1152,8,1160,301989888
+baseline,Decoder 2,8,8,512,3,1,576,8,584,150994944
+baseline,Output,8,1,512,1,1,8,1,9,2097152
+narrow_unet,Encoder 1,1,4,512,3,1,36,4,40,9437184
+narrow_unet,Encoder 2,4,4,512,3,1,144,4,148,37748736
+narrow_unet,Down 1,4,8,256,3,2,288,8,296,18874368
+narrow_unet,Down 2,8,8,256,3,1,576,8,584,37748736
+narrow_unet,Up conv,8,4,512,3,1,288,4,292,75497472
+narrow_unet,Decoder 1,8,4,512,3,1,288,4,292,75497472
+narrow_unet,Decoder 2,4,4,512,3,1,144,4,148,37748736
+narrow_unet,Output,4,1,512,1,1,4,1,5,1048576
+flat_d3,Conv 1,1,8,512,3,1,72,8,80,18874368
+flat_d3,Conv 2,8,8,512,3,1,576,8,584,150994944
+flat_d3,Conv 3,8,8,512,3,1,576,8,584,150994944
+flat_d3,Output,8,1,512,1,1,8,1,9,2097152

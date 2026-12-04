@@ -1,0 +1,13 @@
+# Main notebook and repository helpers. Select a suitable CPU/CUDA PyTorch build.
+# Exact final Kaggle versions are recorded in results/kaggle_run/source_audit.json.
+numpy
+scipy
+pandas
+matplotlib
+scikit-learn
+torch
+jupyterlab
+ipykernel
+nbformat
+Pillow
+nvidia-ml-py

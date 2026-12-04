@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HERA Kaggle T4 results summary</title><style>
+:root{--ink:#192f43;--muted:#526579;--line:#dce4ec;--blue:#145675}*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1160px;margin:32px auto;padding:34px 38px;background:white;border:1px solid var(--line);border-radius:12px}
+h1{font-size:32px;line-height:1.2;margin:4px 0 12px}h2{font-size:20px;margin:28px 0 12px}p{margin:9px 0}
+.eyebrow{font-size:12px;color:var(--blue);text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.meta,.note,footer{font-size:13px;color:var(--muted)}.verdict{padding:16px 20px;margin:22px 0;background:#eaf6ef;border-left:4px solid #207451;border-radius:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{padding:13px 16px;background:#f2f6fa;border-radius:8px}.stat b{display:block;font-size:25px;line-height:1.3}.stat span{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:12px;text-align:right;vertical-align:top;white-space:nowrap;border-bottom:1px solid var(--line)}th{background:#eff4f8;font-weight:650}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:255px}tbody tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.pass{color:#176345;font-weight:650}.fail{color:#a73c1c;font-weight:650}
+ul{padding-left:22px}li{margin:10px 0}.checks{padding:17px 20px;background:#f5f8fb;border-radius:8px;margin-top:24px}.checks h2{margin:0 0 9px}
+code{font-size:12px;overflow-wrap:anywhere}footer{border-top:1px solid var(--line);margin-top:26px;padding-top:15px}a{color:var(--blue)}
+@media(max-width:700px){main{margin:0;padding:24px 16px;border:0;border-radius:0}.stats{grid-template-columns:1fr}.stat b{display:inline;margin-right:10px}h1{font-size:27px}}
+@media print{body{background:white;font-size:11px}main{margin:0;max-width:none;padding:0;border:0}.verdict,.stats,.table-wrap,.checks{break-inside:avoid}th,td{padding:7px;font-size:10px}td small{font-size:9px}}
+</style></head><body><main>
+<header><p class="eyebrow">Experiment results · Kaggle</p><h1>HERA T4 results summary</h1>
+<p class="meta">Tesla T4 · Full run · Three trained architectures · Seven deployment configurations · 24 epochs per architecture</p></header>
+<div class="verdict"><strong>5 of seven configurations met the overall T4 budget.</strong>
+3 also passed the faint and bright accuracy guard. The graphed Narrow U-Net and compiled Baseline U-Net additionally stayed below 2 ms in every timing round.</div>
+<div class="stats"><div class="stat"><b>5 / 7</b><span>Overall budget passes</span></div><div class="stat"><b>3 / 7</b><span>Budget plus brightness guard</span></div><div class="stat"><b>2 / 7</b><span>Brightness passes and every round below 2 ms</span></div></div>
+<p><strong>Overall budget:</strong> test AUPRC ≥ 0.98, p99 ≤ 2 ms, GPU memory ≤ 1,000 MB, batch 1 on a T4.
+<strong>Stricter budget:</strong> all overall conditions plus AUPRC ≥ 0.98 separately on faint and bright maps.</p>
+<h2>Final test results</h2><div class="table-wrap"><table><thead><tr><th scope="col">Model and optimization</th><th scope="col">Test AUPRC</th><th scope="col">Test F1</th><th scope="col">p99 ms</th><th scope="col">Memory MB</th><th scope="col">Overall</th><th scope="col">Stricter</th></tr></thead><tbody><tr><td><strong>Flat CNN D3</strong><small>FP16 + compile + CUDA graph</small></td><td>0.990675</td><td>0.963944</td><td>0.773</td><td>260.0</td><td><span class="pass">Pass</span></td><td><span class="fail">Fail</span></td></tr>
+<tr><td><strong>Flat CNN D3</strong><small>FP16 + CUDA graph</small></td><td>0.990674</td><td>0.963945</td><td>0.923</td><td>262.1</td><td><span class="pass">Pass</span></td><td><span class="fail">Fail</span></td></tr>
+<tr><td><strong>Narrow U-Net</strong><small>FP16 + CUDA graph + FP16 input</small></td><td>0.994709</td><td>0.968128</td><td>1.162</td><td>262.1</td><td><span class="pass">Pass</span></td><td><span class="pass">Pass</span></td></tr>
+<tr><td><strong>Baseline U-Net</strong><small>FP16 + compile + CUDA graph</small></td><td>0.994784</td><td>0.978677</td><td>1.244</td><td>281.0</td><td><span class="pass">Pass</span></td><td><span class="pass">Pass</span></td></tr>
+<tr><td><strong>Flat CNN D3</strong><small>FP32</small></td><td>0.990681</td><td>0.963927</td><td>2.311</td><td>302.0</td><td><span class="fail">Fail</span></td><td><span class="fail">Fail</span></td></tr>
+<tr><td><strong>Narrow U-Net</strong><small>FP16 + FP16 input</small></td><td>0.994709</td><td>0.968128</td><td>1.624</td><td>281.0</td><td><span class="pass">Pass</span></td><td><span class="pass">Pass</span></td></tr>
+<tr><td><strong>Baseline U-Net</strong><small>FP32</small></td><td>0.994810</td><td>0.978665</td><td>5.967</td><td>318.8</td><td><span class="fail">Fail</span></td><td><span class="fail">Fail</span></td></tr></tbody></table></div>
+<p class="note">Raw fp32 CPU 512 × 512 map in; completed fp32 CPU logit map out. Timing includes CPU staging, preprocessing, inference and both GPU transfers.
+100 warmups, 1,000 calls × five rounds. Reported p99 is the median of the five round p99 values. Memory uses NVML process observations plus allocator accounting, in decimal MB.</p>
+<h2>Main findings</h2><ul>
+<li><strong>Flat CNN D3 is fastest overall.</strong> FP16 + compile + CUDA graph achieved 0.773 ms p99 and 0.990675 test AUPRC, about 7.72× faster than the FP32 baseline.
+Its bright-map AUPRC was 0.977995, so it passed the overall budget but missed the stricter brightness requirement.</li>
+<li><strong>The graphed Narrow U-Net offers a strong size and accuracy trade-off.</strong> It achieved 0.994709 AUPRC at 1.162 ms p99 and 262.1 MB.
+Bright-map AUPRC was 0.987215 and worst-round p99 was 1.201 ms. It uses 1,805 parameters versus 7,065 for the baseline: 74.45% fewer parameters and 74.55% fewer convolution MACs.</li>
+<li><strong>The compiled Baseline U-Net has the highest AUPRC among budget passes.</strong> Its test AUPRC was 0.994784, F1 was 0.978677 and p99 was 1.244 ms.
+Its F1 exceeded the graphed narrow model’s 0.968128. Both met the brightness guard.</li>
+<li><strong>Narrow U-Net without a graph has less timing stability.</strong> FP16 + FP16 input passed the reported p99 criterion at 1.624 ms,
+but its worst round reached 2.101 ms. Both FP32 configurations failed latency; all seven configurations passed overall accuracy and memory.</li>
+</ul>
+<h2>Brightness accuracy and timing stability</h2><div class="table-wrap"><table><thead><tr><th scope="col">Model and optimization</th><th scope="col">Faint AUPRC</th><th scope="col">Bright AUPRC</th><th scope="col">Worst round p99 ms</th><th scope="col">Every round ≤ 2 ms</th></tr></thead><tbody><tr><td><strong>Flat CNN D3</strong><small>FP16 + compile + CUDA graph</small></td><td>0.999950</td><td class="fail">0.977995</td><td>0.971</td><td><span class="pass">Pass</span></td></tr>
+<tr><td><strong>Flat CNN D3</strong><small>FP16 + CUDA graph</small></td><td>0.999950</td><td class="fail">0.977995</td><td>1.209</td><td><span class="pass">Pass</span></td></tr>
+<tr><td><strong>Narrow U-Net</strong><small>FP16 + CUDA graph + FP16 input</small></td><td>0.999817</td><td class="pass">0.987215</td><td>1.201</td><td><span class="pass">Pass</span></td></tr>
+<tr><td><strong>Baseline U-Net</strong><small>FP16 + compile + CUDA graph</small></td><td>0.999926</td><td class="pass">0.988315</td><td>1.660</td><td><span class="pass">Pass</span></td></tr>
+<tr><td><strong>Flat CNN D3</strong><small>FP32</small></td><td>0.999950</td><td class="fail">0.978010</td><td>2.395</td><td><span class="fail">Fail</span></td></tr>
+<tr><td><strong>Narrow U-Net</strong><small>FP16 + FP16 input</small></td><td>0.999817</td><td class="pass">0.987215</td><td>2.101</td><td><span class="fail">Fail</span></td></tr>
+<tr><td><strong>Baseline U-Net</strong><small>FP32</small></td><td>0.999926</td><td class="pass">0.988368</td><td>6.070</td><td><span class="fail">Fail</span></td></tr></tbody></table></div>
+<p class="note">The notebook log’s “T4 budget verified” field includes the brightness guard. The separate overall-budget column uses aggregate test AUPRC.
+This explains why Flat CNN D3 can pass the overall budget while its logged stricter flag is false.</p>
+<h2>RFI split audit</h2><div class="table-wrap"><table><thead><tr><th scope="col">Split</th><th scope="col">Maps</th><th scope="col">Mask groups</th><th scope="col">RFI pixels</th><th scope="col">Faint maps</th><th scope="col">Bright maps</th></tr></thead><tbody>
+<tr><td>Train</td><td>340</td><td>28</td><td>2.762756%</td><td>144</td><td>196</td></tr>
+<tr><td>Validation</td><td>49</td><td>4</td><td>2.762744%</td><td>21</td><td>28</td></tr>
+<tr><td>Test</td><td>97</td><td>8</td><td>2.762745%</td><td>41</td><td>56</td></tr>
+</tbody></table></div><p class="note">486 unique inputs retained; 74 exact duplicates removed. Zero input-hash or mask-pattern overlap between splits.
+The maximum difference in RFI fraction is approximately 0.0000125 percentage points.</p>
+<section class="checks"><h2>Run checks and interpretation</h2>
+<p>All 17 code cells completed without recorded exceptions. All seven deployments ran successfully, including both compiled paths.
+The saved notebook source matches the delivered Kaggle edition. Pass flags were independently recalculated from the displayed metrics.</p>
+<p>Training used brightness-balanced loss, modest amplitude augmentation and checkpoint selection by the weakest overall/faint/bright validation AP.
+The complete runtime plan and validation thresholds were frozen before test inference.</p>
+<p class="note">One training seed; mask patterns are proxies for simulation independence. Overall test AUPRC uses 20 million sampled pixels; F1 uses every test pixel.
+Native memory sampling can miss brief peaks. Timing values here come from notebook outputs; the raw timing arrays are in the Kaggle results ZIP.
+The new split and training recipe differ from the older Colab experiment, so these results cannot isolate the contribution of each change.</p>
+<p class="note">Compilation warned that the T4 had insufficient SMs for max-autotune GEMM mode. Compilation and final testing nevertheless completed.</p></section>
+<footer><p><strong>Source:</strong> <code>C:\Users\Ahmed\Downloads\hera-all-six-budget-candidates.ipynb</code><br><strong>Software:</strong> PyTorch 2.11.0+cu130 · CUDA 13.0 · cuDNN 92700 · NumPy 2.1.3 · one GPU used, two visible.</p>
+<p><strong>Kaggle artifact bundle:</strong> <code>hera_all_configurations_v1_42181fa844d7ed62.zip</code></p>
+<p><a href="budget_comparison.csv">All displayed metrics as CSV</a> · <a href="source_audit.json">Source fingerprint and audit</a></p>
+</footer></main></body></html>

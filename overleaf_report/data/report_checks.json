@@ -1,0 +1,10 @@
+{
+  "rows": 7,
+  "overall_passes": 5,
+  "brightness_and_overall_passes": 3,
+  "stable_strict_passes": 2,
+  "narrow_parameter_reduction_percent": 74.45152158527955,
+  "narrow_mac_reduction_percent": 74.54545454545453,
+  "narrow_speedup": 5.136074663710324,
+  "flat_speedup": 7.719557143060437
+}

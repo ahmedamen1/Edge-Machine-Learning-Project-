@@ -1,0 +1,74 @@
+[
+  {
+    "priority": "high",
+    "status": "fixed",
+    "file": "data/hera/hera.npz",
+    "finding": "560 source rows contain only 486 unique amplitude arrays. Removed 74 repeated input rows; retained all 486 unique inputs in the final data."
+  },
+  {
+    "priority": "high",
+    "status": "fixed",
+    "file": "data/hera/grouped_split.csv",
+    "finding": "Exact-input deduplication alone left every one of the 39 test mask patterns in training. Final seed-0 grouping assigns all 40 mask patterns to one partition each: 28/4/8 groups and 341/49/96 waterfalls."
+  },
+  {
+    "priority": "high",
+    "status": "fixed",
+    "file": "capstone/data/hera.py",
+    "finding": "The default loader now uses mask_grouped. Original published and intermediate exact-only protocols require explicit names. Normalization is fitted on training; thresholds are selected on validation; neighbour banks contain training patches only."
+  },
+  {
+    "priority": "medium",
+    "status": "documented",
+    "file": "notebooks/clean_test_index.npy",
+    "finding": "The original 109-row exclusion subset retained five repeated test inputs. Its 104-row replacement addresses only original published test indices, and is now historical. Final group holdouts combine original splits: use grouped_split.csv or hera_grouped.npz, never this old index."
+  },
+  {
+    "priority": "medium",
+    "status": "documented",
+    "file": "notebooks/03_NLN_paper_deduplicated.ipynb",
+    "finding": "The NLN implementation is an adaptation: robust-z weak masks replace unavailable AOFlagger masks; PyTorch architecture, batch size, exact KNN backend and training length differ. Ten epochs and one seed replace the paper's 100 epochs and three seeds. The simulator-mask oracle control is not unsupervised."
+  },
+  {
+    "priority": "medium",
+    "status": "documented",
+    "file": "results/deduplicated/training_mask_diagnostic.json",
+    "finding": "On training data, 62.0% of weak-selected clean patches contain simulator RFI. The inherited global clipping rule clips 50.8% of training pixels at its lower bound. These settings were not changed using test scores."
+  },
+  {
+    "priority": "medium",
+    "status": "open",
+    "file": "notebooks/01_HERA_EDA.ipynb",
+    "finding": "Historical EDA and local-feature probes used overlapping training/validation samples and shared mask patterns. Recompute them on final group holdouts before reusing accuracy-ceiling or architecture claims."
+  },
+  {
+    "priority": "medium",
+    "status": "description fixed; ablation open",
+    "file": "notebooks/02_budget_and_candidates.ipynb",
+    "finding": "Its prose incorrectly said all five models used PrepRobust. The baseline uses PrepGlobal while the candidates use PrepRobust, so future architecture comparisons need matched preprocessing. Cost figures remain historical estimates."
+  },
+  {
+    "priority": "medium",
+    "status": "open",
+    "file": "capstone/targets.md",
+    "finding": "The measured GPU is an RTX 3050 Laptop GPU, not the required T4. Report measured device and transfer-inclusive latency. A timing miss relative to MAC estimates does not prove a bandwidth bottleneck; layer activation proxies do not establish total GPU memory."
+  },
+  {
+    "priority": "medium",
+    "status": "remaining data limit",
+    "file": "data/hera/grouped_split.json",
+    "finding": "Mask hashes are conservative grouping proxies, not verified simulation-run or antenna identifiers. Holding out eight mask groups blocks repeated targets but does not prove complete physical independence or quantify uncertainty across simulation runs."
+  },
+  {
+    "priority": "low",
+    "status": "documented",
+    "file": "env/environment.yml",
+    "finding": "Existing CUDA Python D:/gpu_extract_env/Scripts/python.exe runs training through a subprocess without Jupyter installation. The notebook kernel uses the existing Conda interpreter. No global package installation or environment edits were needed."
+  },
+  {
+    "priority": "low",
+    "status": "open",
+    "file": "PROJECT_PLAN.md",
+    "finding": "This folder is not a Git repository. Candidate compression, the full tradeoff study, real T4 validation and final capstone slides remain future stages; the corrected baseline and NLN experiments requested here are complete."
+  }
+]

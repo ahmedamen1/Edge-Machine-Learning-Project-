@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+# Preserve executed notebooks and evidence bytes, including audited fingerprints.
+*.ipynb -text
+*.json -text
+*.csv -text
+
+# Treat documents and assets as binary even when their first bytes are text.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary

@@ -1,0 +1,293 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=19mm,top=17mm,bottom=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{reportblue}{HTML}{164F68}
+\titleformat{\section}{\large\bfseries\color{reportblue}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{5pt}
+\setlist[itemize]{leftmargin=15pt,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small HERA: real-time RFI detection}
+\fancyhead[R]{\small Edge ML technical report}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\smallcaption}[1]{{\small\textbf{#1}}}
+\input{tables/final_results.tex}
+
+\begin{document}
+\thispagestyle{plain}
+{\LARGE\bfseries\color{reportblue} Real-Time RFI Detection in HERA\\[3pt] Radio Telescope Data\par}
+\vspace{5pt}
+{\normalsize Fatma, Christiana, Ahmed and Samuel\\
+AIMS --- Edge ML for Science\par}
+\vspace{5pt}
+
+\textbf{Abstract.}
+Radio-frequency interference (RFI) can hide the weak signals measured by a radio telescope.
+This project predicts an interference mask for each $512\times512$ time--frequency image.
+The target is batch-one inference on an NVIDIA T4, with AUPRC at least 0.98,
+p99 latency at most 2\,ms and GPU memory at most 1\,GB.
+We compare a small U-Net, a narrower U-Net and a shallow convolutional network,
+then test changes to precision and execution.
+In the final Kaggle run, five of seven configurations meet the overall budget.
+The graphed narrow U-Net reaches 0.994709 AUPRC at 1.162\,ms p99 and 262.1\,MB.
+It also passes separate faint- and bright-map accuracy checks and stays below 2\,ms in every timing round.
+
+\section{Problem and deployment target}
+The Hydrogen Epoch of Reionization Array (HERA) is a radio telescope in South Africa's Karoo.
+Its observations contain both astronomical signals and unwanted radio signals.
+RFI flagging marks contaminated measurements so that later processing can exclude them.
+Missing interference can distort averages; flagging clean measurements removes useful data.
+
+An input image, called a \emph{waterfall}, has one axis for time and one for frequency.
+Each pixel stores signal amplitude. The model produces one score per pixel;
+a threshold converts these scores into a binary RFI mask.
+The assigned budget is measured for one complete waterfall at a time, including transfers
+between CPU and GPU. A fast neural-network forward pass alone is therefore insufficient.
+
+\section{Dataset and reliable evaluation}
+We use simulated HERA observations with exact binary RFI masks from the public
+Mesarcik et al. dataset, released under CC BY 4.0~\cite{dataset}.
+The original archive has 560 maps across its published splits. An input-hash audit removes
+74 exact duplicates, leaving 486 unique maps. Maps with the same complete mask pattern
+are kept in one split. The final experiment uses the balanced partition in Table~1.
+There is no exact-input or mask-pattern overlap across these splits.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Split & Maps & Mask groups & RFI pixels (\%) & Faint / bright maps\\
+\midrule
+Training & 340 & 28 & 2.762756 & 144 / 196\\
+Validation & 49 & 4 & 2.762744 & 21 / 28\\
+Test & 97 & 8 & 2.762745 & 41 / 56\\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\smallcaption{Table 1. Final balanced partition.}\label{tab:split}
+\end{center}
+
+Only about 2.76\% of pixels contain RFI, so accuracy alone would be misleading.
+Precision measures how many flagged pixels are RFI; recall measures how much RFI is found.
+AUPRC summarizes the precision--recall trade-off; F1 balances both at one threshold.
+We report AUPRC using the average-precision implementation, and F1 at a threshold chosen
+on validation data. The final overall test AUPRC uses 20 million sampled pixels;
+F1 uses all test pixels. Faint and bright maps are also scored separately.
+
+\begin{center}
+\includegraphics[width=.91\linewidth]{assets/waterfall_example.pdf}
+\par\smallcaption{Figure 1. Real training examples and their shared ground-truth mask.}
+{\small Each amplitude image has its own display scale. These are inputs and labels, not model predictions.}
+\end{center}
+
+\newpage
+\section{Models, training and model cost}
+\subsection{Architectures}
+The presentation explores classical flagging, Nearest Latent Neighbours (NLN), U-Net
+and a flat convolutional neural network~\cite{presentation}.
+The classical flagger compares log amplitude with a robust row reference.
+It is simple, but interference and clean pixels can have similar intensities.
+NLN instead learns from likely-clean patches and compares new patch encodings with a
+reference bank~\cite{nln}. It adds patch processing and neighbour search.
+The project's NLN adaptations did not meet the required accuracy and latency together.
+They are earlier exploratory runs, outside the final seven-configuration comparison.
+
+The final run trains three supervised models on the same partition:
+\begin{itemize}
+\item \textbf{Baseline U-Net:} two full-resolution convolutions with 8 channels,
+a half-resolution branch with 16 channels, then upsampling and a decoder.
+A skip connection preserves fine detail by joining encoder and decoder features.
+\item \textbf{Narrow U-Net:} the same structure with 4 base channels and 8 context channels.
+It is trained from scratch. It reduces the amount of computation while keeping the
+skip connection and the larger-context branch.
+\item \textbf{Flat CNN D3:} three $3\times3$ convolutions, each with 8 output channels,
+followed by a $1\times1$ output layer. All layers keep the $512\times512$ grid.
+Its receptive field is $7\times7$, with no downsampling or decoder.
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Model & Parameters & GMAC per map & FP32 weight storage\\
+\midrule
+Baseline U-Net & 7,065 & 1.153434 & 28.3\,kB\\
+Narrow U-Net & 1,805 & 0.293601 & 7.2\,kB\\
+Flat CNN D3 & 1,257 & 0.322961 & 5.0\,kB\\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\smallcaption{Table 2. Architecture costs for one full waterfall.}
+\end{center}
+
+For a convolution with a bias, the parameter and multiply--accumulate (MAC) counts are
+\[
+ P=C_{\mathrm{out}}(k^2C_{\mathrm{in}}+1),\qquad
+ \mathrm{MACs}=H_{\mathrm{out}}W_{\mathrm{out}}C_{\mathrm{out}}k^2C_{\mathrm{in}}.
+\]
+One GMAC means one billion multiply--accumulate operations. These counts exclude
+normalization, activation functions and data movement; latency includes them.
+The narrow model has 74.45\% fewer parameters and 74.55\% fewer convolution MACs than
+the baseline. Small weight storage does not imply small total GPU memory use.
+
+\subsection{Preprocessing and training}
+The input is log-compressed and standardized using statistics fitted on training data:
+$z=(\log_{10}(x+10^{-6})-\mu_{\mathrm{train}})/\sigma_{\mathrm{train}}$.
+Training uses $128\times128$ tiles; evaluation uses complete maps.
+All three models use seed 0 and train for 24 epochs with Adam, an initial learning rate
+of 0.002, cosine learning-rate decay and a tile batch size of 32.
+
+Binary cross-entropy gives positive pixels a weight of 5. Additional per-map weights
+give faint and bright maps equal total loss contribution.
+Training-only amplitude factors range approximately from 0.79 to 1.26 without changing masks.
+The chosen checkpoint maximizes the lowest of overall, faint and bright validation AP;
+overall AP breaks ties. Each deployed configuration then receives its own validation-selected
+F1 threshold. The runtime plan and all thresholds are frozen before test inference.
+
+\subsection{Runtime changes}
+FP16 reduces weight and activation storage. Channels-last layout changes how feature
+values are arranged in memory. Reusable pinned CPU buffers reduce repeated allocation
+and support transfers. The narrow model also tests FP16 input transfer, while preprocessing
+and output logits use FP32. \texttt{torch.compile} can combine operations;
+CUDA graphs replay a captured sequence with less repeated CPU launch work.
+The reported gains measure these combinations; they do not isolate every technique's effect.
+
+\newpage
+\section{Measurement and final T4 results}
+The full experiment runs on one Tesla T4 in Kaggle, using PyTorch 2.11.0+cu130 and
+CUDA 13.0. Two GPUs are visible, but only one is used.
+The measured path begins with a raw FP32 CPU waterfall and ends with a completed FP32
+CPU logit map. It includes CPU staging, preprocessing, host-to-device transfer,
+model execution and device-to-host transfer. Output completion is checked with a CUDA event.
+Binary thresholding after the returned logits is outside this timed boundary.
+
+After compilation or graph capture, the timing schedule uses 100 warmups and five
+rounds of 1,000 calls. Each round has its own 99th-percentile latency.
+The reported p99 is the \emph{median of those five round p99 values}, not a pooled percentile.
+We also report the worst round. NVML process observations and allocator accounting
+measure GPU memory in decimal MB. The limit is 1,000\,MB.
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}Xrrrrcc@{}}
+\toprule
+Configuration & Test AP & F1 & p99 (ms) & MB & Overall & Brightness\\
+\midrule
+\FinalResultRows
+\bottomrule
+\end{tabularx}
+\par\vspace{4pt}\smallcaption{Table 3. All seven final deployment configurations.}
+{\small C: compilation; G: CUDA graph; H: FP16 input transfer.
+Overall requires AP $\geq0.98$, p99 $\leq2$\,ms and memory $\leq1{,}000$\,MB.
+Brightness requires AP $\geq0.98$ separately on faint and bright maps.}
+\end{center}
+
+\begin{center}
+\includegraphics[width=\linewidth]{assets/latency_comparison.pdf}
+\par\smallcaption{Figure 2. Reported p99 and the worst timing round for each configuration.}
+\end{center}
+
+\textbf{Five configurations meet the overall budget.}
+All seven pass overall accuracy and memory, but both FP32 configurations miss latency.
+The FP32 baseline takes 5.967\,ms p99; the compiled, graphed FP16 version takes 1.244\,ms,
+with almost unchanged test AP (0.994810 versus 0.994784).
+
+\textbf{Flat CNN D3 is fastest.}
+Its compiled, graphed FP16 configuration reaches 0.773\,ms p99, about $7.72\times$ faster
+than the FP32 baseline. However, its bright-map AP is 0.977995, below the separate 0.98 guard.
+Its strong overall score therefore hides a weaker result on the harder brightness group.
+
+\textbf{The graphed narrow U-Net gives a compact, stable option.}
+It reaches 0.994709 AP and 0.968128 F1 at 1.162\,ms p99, about $5.14\times$ faster than
+the FP32 baseline. Its memory use is 262.1\,MB. The compiled baseline has slightly higher
+AP and F1 among budget passes, at a somewhat higher latency and memory cost.
+
+\newpage
+\section{Brightness, timing stability and lessons}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Configuration & Faint AP & Bright AP & Worst p99 (ms)\\
+\midrule
+Flat D3 -- FP16+C+G & 0.999950 & 0.977995 & 0.971\\
+Narrow -- FP16+H & 0.999817 & 0.987215 & 2.101\\
+Narrow -- FP16+G+H & 0.999817 & 0.987215 & 1.201\\
+Baseline -- FP16+C+G & 0.999926 & 0.988315 & 1.660\\
+\bottomrule
+\end{tabularx}
+\par\vspace{3pt}\smallcaption{Table 4. Group accuracy and timing stability for selected configurations.}
+\end{center}
+
+Three configurations pass both the overall budget and the brightness guard.
+Only two of those also keep every round's p99 below 2\,ms: the graphed narrow U-Net
+and the compiled, graphed baseline. The narrow model without a graph passes the
+reported p99 criterion at 1.624\,ms, but one round reaches 2.101\,ms.
+This shows why one summary latency value should be accompanied by repeated measurements.
+
+\textbf{Model cost and runtime cost are different.}
+Flat D3 has fewer parameters than the narrow U-Net, yet slightly more convolution MACs.
+Both FP32 networks still miss the deadline. Execution overhead, intermediate tensors and
+transfers matter alongside arithmetic. The narrow model's graph reduces reported p99
+from 1.624 to 1.162\,ms while keeping the same displayed AP and F1.
+
+\textbf{Earlier experiments help explain the search, but use different conditions.}
+The presentation includes classical flagging, NLN, structured pruning, and precision
+screening~\cite{presentation}. The historical NLN runs miss the joint accuracy/latency target.
+Pruning removes selected channels from an existing network; the final narrow model is
+trained from scratch. The final deployment uses FP16, rather than a verified INT8 runtime.
+These results support measuring the complete pipeline instead of assuming that fewer
+weights or lower precision must meet the deadline.
+
+\section{Limitations and reproducibility}
+This is one training seed and one measured T4 environment. Mask-pattern grouping prevents
+shared masks across splits, but does not establish independence between the underlying
+simulation runs. Matching RFI prevalence also does not make all maps equally difficult.
+Testing on independently generated simulations and real telescope data remains necessary.
+
+Timing covers a warmed, fixed-shape pipeline. It excludes training, compilation, graph
+capture and later binary thresholding. Memory sampling can miss short peaks.
+The report uses six-decimal metrics extracted from the executed notebook; raw timing
+arrays remain in the original Kaggle artifact bundle. No confidence intervals are claimed.
+
+The final balanced split is 340/49/97, rather than the older 335/47/104 or 341/49/96
+partitions elsewhere in the project. The presentation also includes an earlier 4.5\,ms
+baseline reference. All final comparisons here use the same-run 5.967\,ms baseline and
+the audited Kaggle CSV~\cite{run}. Training, partition and host changes prevent a
+single-cause explanation of improvements over earlier experiments.
+
+\section{Conclusion}
+The final run demonstrates that supervised RFI segmentation can meet the stated T4
+budget for this simulated dataset. The graphed narrow U-Net is a strong compact choice:
+it meets the overall budget, both brightness checks and every-round timing check.
+The compiled baseline provides higher F1, while Flat D3 provides the lowest latency
+with a bright-map accuracy shortfall. Further work should repeat training with more seeds,
+test independent observations and measure the full telescope processing chain.
+
+\vspace{-3pt}
+\begin{thebibliography}{9}
+\small
+\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{dataset} M. Mesarcik et al. \emph{Learning to detect RFI in radio astronomy without seeing it: dataset}. Zenodo, 2022. CC BY 4.0. \url{https://doi.org/10.5281/zenodo.6724065}.
+\bibitem{presentation} Project team. \emph{Detection of RFI in HERA Radio Telescopes}. Supplied 57-page presentation, \texttt{Edge\_ML\_Final\_Presentation (1).pdf}.
+\bibitem{nln} M. Mesarcik et al. \emph{Learning to detect RFI in radio astronomy without seeing it}. 2022. \url{https://arxiv.org/abs/2207.00351}.
+\bibitem{run} Project team. \emph{HERA Kaggle T4 run}. Executed notebook audit, model costs and final metrics, extracted 2 December 2026. Evidence copies are included in \texttt{data/}; original bundle: \texttt{hera\_all\_configurations\_v1\_42181fa844d7ed62.zip}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,27 @@
+{
+  "settings": {
+    "patch_size": 32,
+    "latent_dimensions": 8,
+    "neighbours": 20,
+    "alpha": 0.6,
+    "learning_rate": 0.0001,
+    "epochs": 10,
+    "batch_size": 128,
+    "seed": 0,
+    "gate_percentile": 10,
+    "gate_threshold": 1.3884005056752358e-11,
+    "decision_threshold": 0.8346292020141479
+  },
+  "validation": {
+    "auprc": 0.15228344976558492,
+    "auroc": 0.7766908345907698,
+    "f1": 0.3160975414691203,
+    "threshold": 0.8346292020141479,
+    "tp": 189714,
+    "fp": 518806,
+    "fn": 302117,
+    "ap_pixels": 2000000,
+    "f1_pixels": 12845056,
+    "waterfalls": 49
+  }
+}

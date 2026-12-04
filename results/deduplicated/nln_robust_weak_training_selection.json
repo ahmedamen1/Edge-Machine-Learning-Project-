@@ -1,0 +1,11 @@
+{
+  "mask_mode": "robust_weak",
+  "weak_threshold": 5.0,
+  "clean_patches": 67984,
+  "total_patches": 87296,
+  "unflagged_pixels": 89107353,
+  "mean": 9.560718428974862,
+  "sd": 13.302804355547924,
+  "low": 3.7420859265730613,
+  "high": 62.77193585116656
+}

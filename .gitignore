@@ -1,0 +1,46 @@
+# Local environments and Python/Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+.t4_test_deps/
+.jupyter/
+.report_build/
+.github_publish/
+
+# Downloaded data, generated caches and large training artifacts
+/data/*
+!/data/README.md
+*.npz
+*.npy
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.onnx
+*.h5
+*.part
+*cache*/
+hera_onepass_runs/
+hera_t4_runs/
+/notebook_runed_on_colab/
+
+# Machine settings and credentials
+.env
+.env.*
+!.env.example
+.aws/
+.codex/
+.agents/
+.DS_Store
+Thumbs.db
+
+# LaTeX intermediates; keep source, figures and the compiled report
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.xdv

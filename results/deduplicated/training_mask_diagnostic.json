@@ -1,0 +1,20 @@
+{
+  "weak_clean_patches": 67984,
+  "oracle_clean_patches": 25842,
+  "contaminated_among_weak_clean_patches": 42142,
+  "weak_clean_contamination_fraction": 0.6198811485055307,
+  "weak_mask_tp": 283751,
+  "weak_mask_fn": 1534718,
+  "weak_mask_fp": 0,
+  "weak_mask_recall": 0.1560384037341302,
+  "weak_preprocessing": {
+    "mean": 9.560718428974862,
+    "sd": 13.302804355547924,
+    "low": 3.7420859265730613,
+    "high": 62.77193585116656,
+    "training_pixels_below_low": 45448952,
+    "training_pixels": 89391104,
+    "fraction_below_low": 0.5084281317299761
+  },
+  "note": "Diagnostic using training simulator masks only. No settings changed based on these counts."
+}

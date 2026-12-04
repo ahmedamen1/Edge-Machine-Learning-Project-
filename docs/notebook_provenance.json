@@ -1,0 +1,58 @@
+[
+  {
+    "notebook": "HERA_NLN_Capstone_ran.ipynb",
+    "source_sha256": "cd06a9110c57b85804eba3d22ba7ca5e977a8f6dbc6b0d052ed56b9b9831fae8",
+    "published_sha256": "cd06a9110c57b85804eba3d22ba7ca5e977a8f6dbc6b0d052ed56b9b9831fae8",
+    "unchanged": true,
+    "note": "Code and saved outputs copied without changes."
+  },
+  {
+    "notebook": "hera_preprocessing_study.ipynb",
+    "source_sha256": "7a03ef6addd0ec04c783d256fb49c70d565337433a08b3697a0db3b5e3af43ea",
+    "published_sha256": "7a03ef6addd0ec04c783d256fb49c70d565337433a08b3697a0db3b5e3af43ea",
+    "unchanged": true,
+    "note": "Code and saved outputs copied without changes."
+  },
+  {
+    "notebook": "notebooks/00_baseline_deduplicated.ipynb",
+    "source_sha256": "d6585f99a94ebe9df158173963dffa7c925daf5dfc5d0bec1c1f47ce64178ba6",
+    "published_sha256": "4e9dcfaf4c3fa00c7c1cdb52d5f6e923f84a3cbee184402f47a7fbfe8979d09b",
+    "unchanged": false,
+    "note": "Fresh-clone data-cache preparation added; original saved outputs retained."
+  },
+  {
+    "notebook": "notebooks/00_baseline_run.ipynb",
+    "source_sha256": "7fba5b589c2887586a23e0d0408bcbc5b64f7f123272c336afbb167120161c6f",
+    "published_sha256": "7fba5b589c2887586a23e0d0408bcbc5b64f7f123272c336afbb167120161c6f",
+    "unchanged": true,
+    "note": "Code and saved outputs copied without changes."
+  },
+  {
+    "notebook": "notebooks/03_NLN_paper_deduplicated.ipynb",
+    "source_sha256": "64a612079c0c7d7ff06875730b05631f255df6647022c61a692cae36b77f11eb",
+    "published_sha256": "64a612079c0c7d7ff06875730b05631f255df6647022c61a692cae36b77f11eb",
+    "unchanged": true,
+    "note": "Code and saved outputs copied without changes."
+  },
+  {
+    "notebook": "notebooks/06_HERA_all_budget_candidates.ipynb",
+    "source_sha256": "81706eaf873b480d6c2acf907f58df56f3d64745c64cf2134cf0e00c7162dfa4",
+    "published_sha256": "81706eaf873b480d6c2acf907f58df56f3d64745c64cf2134cf0e00c7162dfa4",
+    "unchanged": true,
+    "note": "Code and saved outputs copied without changes."
+  },
+  {
+    "notebook": "notebooks/06_HERA_all_budget_candidates_Kaggle.ipynb",
+    "source_sha256": "f62b1af91d49f365e788c32065f6ab7a17b9a520f2c7685d4260f83b2b9a0f35",
+    "published_sha256": "f62b1af91d49f365e788c32065f6ab7a17b9a520f2c7685d4260f83b2b9a0f35",
+    "unchanged": true,
+    "note": "Code and saved outputs copied without changes."
+  },
+  {
+    "notebook": "notebooks/06_HERA_all_budget_candidates_Kaggle_executed.ipynb",
+    "source_sha256": "53b202bbe1286820f3e2ca579d36a40b866df9a1e3e5b1c6214855bd1b97fdd8",
+    "published_sha256": "53b202bbe1286820f3e2ca579d36a40b866df9a1e3e5b1c6214855bd1b97fdd8",
+    "unchanged": true,
+    "note": "Code and saved outputs copied without changes."
+  }
+]

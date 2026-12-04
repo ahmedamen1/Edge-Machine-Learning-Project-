@@ -1,0 +1,21 @@
+{
+  "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+  "interpreter": "D:\\gpu_extract_env\\Scripts\\python.exe",
+  "packages": {
+    "numpy": "2.5.4",
+    "torch": "2.9.1+cu128",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  },
+  "backend": {
+    "cudnn_allow_tf32": true,
+    "matmul_allow_tf32": false,
+    "float32_matmul_precision": "highest"
+  },
+  "notebook_interpreter": "C:\\Users\\Ahmed\\miniconda3\\python.exe",
+  "notebook_packages": {
+    "nbclient": "0.11.0",
+    "nbformat": "5.11.1",
+    "ipykernel": "7.4.0"
+  }
+}

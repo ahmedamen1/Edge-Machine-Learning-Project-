@@ -1,0 +1,315 @@
+{
+  "environment": {
+    "seed": 0,
+    "python": "3.13.11",
+    "interpreter": "D:\\gpu_extract_env\\Scripts\\python.exe",
+    "numpy": "2.5.4",
+    "torch": "2.9.1+cu128",
+    "device": "cuda",
+    "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "threads": 4,
+    "ap_pixels": 2000000,
+    "protocol": "mask_grouped"
+  },
+  "epochs": 8,
+  "normalization": {
+    "mu": 0.06245268136262894,
+    "sd": 1.248497724533081
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.21478597885352776,
+      "seconds": 5.994086099999549
+    },
+    {
+      "epoch": 2,
+      "loss": 0.06853796128740758,
+      "seconds": 5.171683299999131
+    },
+    {
+      "epoch": 3,
+      "loss": 0.027986337739395257,
+      "seconds": 5.1217398999997386
+    },
+    {
+      "epoch": 4,
+      "loss": 0.022519612209625606,
+      "seconds": 5.010737699998572
+    },
+    {
+      "epoch": 5,
+      "loss": 0.019333271468140165,
+      "seconds": 4.969734899999821
+    },
+    {
+      "epoch": 6,
+      "loss": 0.017238110964817387,
+      "seconds": 5.238019599999461
+    },
+    {
+      "epoch": 7,
+      "loss": 0.016135045353192125,
+      "seconds": 5.2891813999995065
+    },
+    {
+      "epoch": 8,
+      "loss": 0.015711671839361667,
+      "seconds": 5.108597800001007
+    }
+  ],
+  "train_waterfalls": 341,
+  "validation": {
+    "auprc": 0.9914758241668531,
+    "auroc": 0.999365520973702,
+    "f1": 0.9670421163261644,
+    "threshold": 1.614920754586006,
+    "tp": 471566,
+    "fp": 11878,
+    "fn": 20265,
+    "ap_pixels": 2000000,
+    "f1_pixels": 12845056,
+    "waterfalls": 49
+  },
+  "test": {
+    "auprc": 0.9918899754737754,
+    "auroc": 0.9988412965811878,
+    "f1": 0.9674003443384984,
+    "threshold": 1.614920754586006,
+    "tp": 1160863,
+    "fp": 29599,
+    "fn": 48639,
+    "ap_pixels": 2000000,
+    "f1_pixels": 25165824,
+    "waterfalls": 96
+  },
+  "flagger_validation": {
+    "auprc": 0.6349754342180289,
+    "auroc": 0.8264629018711565,
+    "f1": 0.6774235550324621,
+    "threshold": 1.657581089676326,
+    "tp": 265338,
+    "fp": 26205,
+    "fn": 226493,
+    "ap_pixels": 2000000,
+    "f1_pixels": 12845056,
+    "waterfalls": 49
+  },
+  "flagger_test": {
+    "auprc": 0.6097726999748001,
+    "auroc": 0.8098189240744478,
+    "f1": 0.6372387050117516,
+    "threshold": 1.657581089676326,
+    "tp": 613290,
+    "fp": 102044,
+    "fn": 596212,
+    "ap_pixels": 2000000,
+    "f1_pixels": 25165824,
+    "waterfalls": 96
+  },
+  "cost": {
+    "params": 7065,
+    "macs": 1153433600,
+    "weight_bytes": 28260,
+    "peak_act_bytes": 25165824,
+    "input_bytes": 1048576,
+    "layers": [
+      {
+        "layer": "Prep",
+        "out_shape": [
+          1,
+          512,
+          512
+        ],
+        "macs": 0,
+        "params": 0,
+        "act_bytes": 2097152
+      },
+      {
+        "layer": "Conv2d",
+        "out_shape": [
+          8,
+          512,
+          512
+        ],
+        "macs": 18874368,
+        "params": 80,
+        "act_bytes": 9437184
+      },
+      {
+        "layer": "ReLU",
+        "out_shape": [
+          8,
+          512,
+          512
+        ],
+        "macs": 0,
+        "params": 0,
+        "act_bytes": 0
+      },
+      {
+        "layer": "Conv2d",
+        "out_shape": [
+          8,
+          512,
+          512
+        ],
+        "macs": 150994944,
+        "params": 584,
+        "act_bytes": 16777216
+      },
+      {
+        "layer": "ReLU",
+        "out_shape": [
+          8,
+          512,
+          512
+        ],
+        "macs": 0,
+        "params": 0,
+        "act_bytes": 0
+      },
+      {
+        "layer": "Conv2d",
+        "out_shape": [
+          16,
+          256,
+          256
+        ],
+        "macs": 75497472,
+        "params": 1168,
+        "act_bytes": 12582912
+      },
+      {
+        "layer": "ReLU",
+        "out_shape": [
+          16,
+          256,
+          256
+        ],
+        "macs": 0,
+        "params": 0,
+        "act_bytes": 0
+      },
+      {
+        "layer": "Conv2d",
+        "out_shape": [
+          16,
+          256,
+          256
+        ],
+        "macs": 150994944,
+        "params": 2320,
+        "act_bytes": 8388608
+      },
+      {
+        "layer": "ReLU",
+        "out_shape": [
+          16,
+          256,
+          256
+        ],
+        "macs": 0,
+        "params": 0,
+        "act_bytes": 0
+      },
+      {
+        "layer": "Upsample",
+        "out_shape": [
+          16,
+          512,
+          512
+        ],
+        "macs": 0,
+        "params": 0,
+        "act_bytes": 20971520
+      },
+      {
+        "layer": "Conv2d",
+        "out_shape": [
+          8,
+          512,
+          512
+        ],
+        "macs": 301989888,
+        "params": 1160,
+        "act_bytes": 25165824
+      },
+      {
+        "layer": "ReLU",
+        "out_shape": [
+          8,
+          512,
+          512
+        ],
+        "macs": 0,
+        "params": 0,
+        "act_bytes": 0
+      },
+      {
+        "layer": "Conv2d",
+        "out_shape": [
+          8,
+          512,
+          512
+        ],
+        "macs": 301989888,
+        "params": 1160,
+        "act_bytes": 25165824
+      },
+      {
+        "layer": "ReLU",
+        "out_shape": [
+          8,
+          512,
+          512
+        ],
+        "macs": 0,
+        "params": 0,
+        "act_bytes": 0
+      },
+      {
+        "layer": "Conv2d",
+        "out_shape": [
+          8,
+          512,
+          512
+        ],
+        "macs": 150994944,
+        "params": 584,
+        "act_bytes": 16777216
+      },
+      {
+        "layer": "ReLU",
+        "out_shape": [
+          8,
+          512,
+          512
+        ],
+        "macs": 0,
+        "params": 0,
+        "act_bytes": 0
+      },
+      {
+        "layer": "Conv2d",
+        "out_shape": [
+          1,
+          512,
+          512
+        ],
+        "macs": 2097152,
+        "params": 9,
+        "act_bytes": 9437184
+      }
+    ]
+  },
+  "latency": {
+    "median_us": 5177.5,
+    "p99_us": 6502.9,
+    "device": "cuda",
+    "threads": 4,
+    "target_verified": false
+  },
+  "gpu_peak_bytes": 64035840,
+  "seconds": 66.4206637999996
+}
